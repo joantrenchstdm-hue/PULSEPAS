@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulsepas | Nosotros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,900&display=swap">
+  <style>
+/* Colores de la marca: cambiadlos aquí */
+:root {
+  --negro: #111;
+  --blanco: #fff;
+  --gris: #f3f3f3;
+  --acento: #d7ff32;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Archivo, system-ui, sans-serif; color: var(--negro); background: var(--blanco); line-height: 1.5; }
+a { color: inherit; }
+
+h1, h2, .logo {
+  font-weight: 900;
+  font-style: italic;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: .95;
+}
+h1 { font-size: clamp(3rem, 10vw, 7.5rem); margin-bottom: 1rem; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1.2rem; }
+
+.aviso { background: var(--negro); color: var(--blanco); text-align: center; font-size: .8rem; padding: .5rem 1rem; }
+
+header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem;
+  padding: 1rem 4%;
+  background: var(--blanco);
+  border-bottom: 1px solid #e5e5e5;
+}
+.logo { font-size: 2rem; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+nav a { font-weight: 600; font-size: .95rem; text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { border-color: var(--negro); }
+
+.heroe {
+  min-height: 75vh;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  padding: 6% 4%;
+  color: var(--blanco);
+  /* Para poner foto de portada: background: url("portada.jpg") center / cover; */
+  background: linear-gradient(135deg, #2b2b2b, #000);
+}
+.heroe.bajo { min-height: 40vh; }
+.heroe p { margin-bottom: 1.2rem; font-size: 1.1rem; }
+.heroe .etiqueta { color: var(--acento); font-weight: 800; text-transform: uppercase; margin-bottom: .6rem; }
+
+.boton, .filtros button {
+  display: inline-block;
+  padding: .85rem 1.8rem;
+  border: 1px solid var(--negro);
+  border-radius: 999px;
+  font: 600 .95rem Archivo, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.boton { background: var(--negro); color: var(--blanco); }
+.boton.claro { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+.boton:hover { opacity: .75; }
+
+.bloque { padding: 4rem 4%; }
+.bloque > p { margin-bottom: 1.5rem; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.filtros button { background: var(--blanco); color: var(--negro); border-color: #ccc; }
+.filtros button.activo { background: var(--negro); color: var(--blanco); border-color: var(--negro); }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 45%), 1fr)); gap: 2rem 1rem; }
+.foto { aspect-ratio: 4 / 5; background: var(--gris); display: grid; place-items: center; overflow: hidden; color: #777; margin-bottom: .8rem; }
+.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.producto:hover .foto img { transform: scale(1.05); }
+.producto h3 { font-size: 1rem; }
+.producto .tipo { color: #707070; }
+.producto .precio { font-weight: 700; margin-top: .3rem; }
+
+.categorias { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .6rem; padding: 0 4%; }
+.categorias a {
+  aspect-ratio: 3 / 4; display: flex; align-items: flex-end; padding: 1.5rem;
+  background: linear-gradient(#bbb, #555); text-decoration: none;
+}
+.categorias span { background: var(--blanco); padding: .6rem 1.4rem; border-radius: 999px; font-weight: 700; }
+
+.franja { background: var(--acento); text-align: center; padding: 5rem 4%; margin-top: 4rem; }
+
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+
+footer { background: var(--negro); color: var(--blanco); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; padding: 3rem 4%; }
+footer small { width: 100%; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="aviso">[Mensaje de oferta o novedad]</div>
+  <header>
+    <a class="logo" href="index.html">PULSEPAS</a>
+    <nav><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="nosotros.html" aria-current="page">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+  </header>
+
+  <main>
+    <section class="heroe bajo">
+      <h1>Nosotros</h1>
+    </section>
+    <section class="bloque columnas">
+      <div><h2>Nuestra historia</h2><p>[Quiénes sois y cómo empezó Pulsepas]</p></div>
+      <div><h2>Materiales</h2><p>[De qué están hechas las pulseras]</p></div>
+      <div><h2>Cuidados</h2><p>[Cómo conservarlas]</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="logo">PULSEPAS</p>
+    <div>
+      <p>[Instagram]</p>
+      <p>[TikTok]</p>
+      <p>[Correo]</p>
+    </div>
+    <small>© [Año] Pulsepas</small>
+  </footer>
+</body>
+</html>
