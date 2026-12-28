@@ -147,6 +147,22 @@ details[open] summary::after { transform:rotate(45deg); }
   .js nav a { text-align:center; padding:.7rem; }
 }
 @media (prefers-reduced-motion:reduce) { .indicador { transition:none !important; } }
+
+/* Portada de Inicio */
+.marca { font:600 clamp(1.6rem,4vw,2.4rem) Fredoka, system-ui, sans-serif; letter-spacing:.14em; margin-bottom:.6rem !important; }
+.escaparate { background:#fff; border-radius:28px; padding:1.2rem; box-shadow:0 18px 44px #3532381a; overflow:hidden; transition:transform .45s cubic-bezier(.22,.8,.3,1), box-shadow .45s; }
+.escaparate:hover { transform:translateY(-5px); box-shadow:0 24px 50px #35323829; }
+.escaparate img { display:block; width:100%; height:auto; transition:transform .7s cubic-bezier(.22,.8,.3,1); }
+.escaparate:hover img { transform:scale(1.04); }
+.heroe .escaparate { justify-self:center; width:min(100%,400px); }
+.heroe h1 { font-size:clamp(2.4rem,5.5vw,4.4rem); }
+.navidad { text-align:center; }
+.navidad .escaparate { max-width:760px; margin:0 auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .js .heroe .marca { animation:subir-m .7s var(--ease) .05s backwards; }
+  .js .heroe .escaparate { animation:zoom 1.1s var(--ease) .25s backwards; }
+  .js .navidad .escaparate.rv.ver { animation:zoom .9s var(--ease) both; }
+}
   </style>
 </head>
 <body>
@@ -159,28 +175,17 @@ details[open] summary::after { transform:rotate(45deg); }
   <main>
     <section class="heroe">
       <div>
-        <p class="etiqueta">Pulseras hechas a mano</p>
+        <p class="marca">PULSEPAS</p>
         <h1>Tu estilo.<br>Tu pulsera.<br>Tu PULSEPAS.</h1>
-        <p>Cada pulsera tiene algo especial. En PULSEPAS creamos pulseras hechas a mano, cuidando cada detalle para que puedas llevar contigo un complemento único. Encuentra tu estilo y hazlo tuyo.</p>
-        <a class="boton" href="catalogo.html">Ver la colección</a>
+        <p>Pulseras hechas a mano, cuidando cada detalle, para que encuentres la tuya.</p>
       </div>
       <div class="collar" aria-hidden="true"></div>
     </section>
 
-    <section class="bloque">
-      <h2>Destacadas</h2>
-      <div class="rejilla" id="destacadas"></div>
-    </section>
-
-    <section class="categorias">
-      <a href="catalogo.html#c1">[Categoría 1]</a>
-      <a href="catalogo.html#c2">[Categoría 2]</a>
-      <a href="catalogo.html#c3">[Categoría 3]</a>
-    </section>
-
-    <section class="franja">
-      <h2>BE UNIQUE. BE PULSEPAS.</h2>
-      <a class="boton" href="nosotros.html">Conócenos</a>
+    <!-- ANUNCIO CHRISTMAS EDITION (provisional) -->
+    <section class="bloque navidad" id="christmas">
+      <h2>CHRISTMAS EDITION</h2>
+      <figure class="escaparate"><img src="pulsera-navidad.jpg" width="1200" height="725" alt="Pulsera de hilo rojo y gris, Christmas Edition" loading="lazy"></figure>
     </section>
   </main>
 
@@ -196,55 +201,8 @@ details[open] summary::after { transform:rotate(45deg); }
       <a href="nosotros.html#preguntas">Preguntas frecuentes</a>
       <a href="contacto.html">Contacto</a>
     </div>
-    <div>
-      <p>[Instagram]</p>
-      <p>[TikTok]</p>
-      <p>[Correo]</p>
-    </div>
     <small>© 2026 PULSEPAS</small>
   </footer>
-  <script>
-// RELLENAD AQUÍ vuestras pulseras.
-// categoria: "c1", "c2" o "c3". foto: nombre del archivo subido, p. ej. "pulsera1.jpg"
-const pulseras = [
-  { nombre: "", precio: "", categoria: "c1", foto: "", destacada: true },
-  { nombre: "", precio: "", categoria: "c2", foto: "", destacada: true },
-  { nombre: "", precio: "", categoria: "c3", foto: "", destacada: true },
-  { nombre: "", precio: "", categoria: "c1", foto: "", destacada: true },
-  { nombre: "", precio: "", categoria: "c2", foto: "", destacada: false },
-  { nombre: "", precio: "", categoria: "c3", foto: "", destacada: false },
-  { nombre: "", precio: "", categoria: "c1", foto: "", destacada: false },
-  { nombre: "", precio: "", categoria: "c2", foto: "", destacada: false },
-];
-
-const categorias = { c1: "[Categoría 1]", c2: "[Categoría 2]", c3: "[Categoría 3]" };
-
-function pintar(contenedor, lista) {
-  contenedor.innerHTML = lista.map(p => `
-    <article class="producto">
-      <div class="foto">${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : "[Foto]"}</div>
-      <h3>${p.nombre || "[Nombre de la pulsera]"}</h3>
-      <p class="tipo">${categorias[p.categoria]}</p>
-      <p class="precio">${p.precio || "[Precio]"} €</p>
-      <a class="boton" href="contacto.html">La quiero</a>
-    </article>`).join("");
-}
-
-const destacadas = document.getElementById("destacadas");
-if (destacadas) pintar(destacadas, pulseras.filter(p => p.destacada));
-
-const catalogo = document.getElementById("catalogo");
-if (catalogo) {
-  const botones = document.querySelectorAll(".filtros button");
-  const filtrar = c => {
-    if (!categorias[c]) c = "todas";
-    botones.forEach(b => b.classList.toggle("activo", b.dataset.categoria === c));
-    pintar(catalogo, c === "todas" ? pulseras : pulseras.filter(p => p.categoria === c));
-  };
-  botones.forEach(b => b.addEventListener("click", () => filtrar(b.dataset.categoria)));
-  filtrar(location.hash.slice(1));
-}
-  </script>
 <script>
 /* ===== MOTION ===== */
 (() => {
@@ -285,7 +243,7 @@ if (catalogo) {
 
   // Aparición al hacer scroll
   if (quieto || !("IntersectionObserver" in window)) return;
-  const selector = "main h1, main h2, main .bloque > p, .producto, .categorias a, .valores div, details, .columnas div, .historia p, .franja .boton, footer > div";
+  const selector = ".navidad .escaparate, main h1, main h2, main .bloque > p, .producto, .categorias a, .valores div, details, .columnas div, .historia p, .franja .boton, footer > div";
   const limpiar = el => { el.classList.remove("rv", "ver"); el.style.removeProperty("--retraso"); };
   const ojo = new IntersectionObserver(entradas => {
     entradas.filter(e => e.isIntersecting).forEach((e, i) => {
