@@ -156,12 +156,33 @@ details[open] summary::after { transform:rotate(45deg); }
 .escaparate:hover img { transform:scale(1.04); }
 .heroe .escaparate { justify-self:center; width:min(100%,400px); }
 .heroe h1 { font-size:clamp(2.4rem,5.5vw,4.4rem); }
-.navidad { text-align:center; }
-.navidad .escaparate { max-width:760px; margin:0 auto; }
+
+/* Anuncio Christmas Edition */
+.navidad { margin:4rem 4% 5rem; border-radius:32px; overflow:hidden; color:var(--crema);
+  background:radial-gradient(circle at 12% 18%, #ffffff55 0 2px, transparent 3px) 0 0/110px 130px,
+             radial-gradient(circle at 70% 60%, #ffffff33 0 3px, transparent 4px) 0 0/170px 150px, var(--texto); }
+.campana { display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:2rem; padding:4.5rem 6%; }
+.sello { display:inline-block; background:var(--coral); color:var(--texto); font-weight:800; padding:.35rem 1.1rem; border-radius:999px; margin-bottom:1.4rem; }
+.navidad h2 { font-size:clamp(2.4rem,5.6vw,5rem); line-height:1; margin-bottom:1.4rem; }
+.navidad h2 span { display:block; }
+.navidad .hueca { color:var(--coral); }
+.gancho { font-size:1.35rem; margin-bottom:.8rem; }
+.coste { font:600 2.4rem Fredoka, system-ui, sans-serif; color:var(--lila); margin-bottom:1.4rem; }
+.navidad a:focus-visible { outline-color:var(--crema); }
+.regalo { aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle, var(--crema) 0 55%, var(--rosa) 70%); box-shadow:0 0 0 14px #ff806d33, 0 0 90px #ff806d66; }
+.regalo img { width:88%; height:auto; transform:rotate(-6deg); transition:transform .7s cubic-bezier(.22,.8,.3,1);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 14%); mask-image:linear-gradient(90deg, transparent, #000 14%); }
+.regalo:hover img { transform:rotate(-2deg) scale(1.06); }
+.cinta { background:var(--coral); color:var(--texto); text-align:center; font-weight:800; letter-spacing:.08em; padding:.9rem 1rem; }
+@media (max-width:760px) {
+  .navidad { margin:2.5rem 3% 3.5rem; }
+  .campana { grid-template-columns:1fr; text-align:center; padding:3rem 8%; }
+  .cinta { font-size:.8rem; }
+}
 @media (prefers-reduced-motion:no-preference) {
   .js .heroe .marca { animation:subir-m .7s var(--ease) .05s backwards; }
   .js .heroe .escaparate { animation:zoom 1.1s var(--ease) .25s backwards; }
-  .js .navidad .escaparate.rv.ver { animation:zoom .9s var(--ease) both; }
+  .js .regalo.rv.ver { animation:zoom 1.1s var(--ease) both; }
 }
   </style>
 </head>
@@ -182,10 +203,19 @@ details[open] summary::after { transform:rotate(45deg); }
       <div class="collar" aria-hidden="true"></div>
     </section>
 
-    <!-- ANUNCIO CHRISTMAS EDITION (provisional) -->
-    <section class="bloque navidad" id="christmas">
-      <h2>CHRISTMAS EDITION</h2>
-      <figure class="escaparate"><img src="pulsera-navidad.jpg" width="1200" height="725" alt="Pulsera de hilo rojo y gris, Christmas Edition" loading="lazy"></figure>
+    <!-- ANUNCIO CHRISTMAS EDITION -->
+    <section class="navidad" id="christmas">
+      <div class="campana">
+        <div class="mensaje">
+          <p class="sello">Christmas 2026</p>
+          <h2><span>CHRISTMAS</span> <span class="hueca">EDITION</span></h2>
+          <p class="gancho">Regala algo hecho a mano.</p>
+          <p class="coste">[Precio] €</p>
+          <a class="boton" href="contacto.html">La quiero</a>
+        </div>
+        <div class="regalo"><img src="pulsera-navidad.webp" width="1200" height="642" alt="Pulsera de hilo rojo y gris, Christmas Edition de PULSEPAS" loading="lazy"></div>
+      </div>
+      <p class="cinta" aria-hidden="true">✦ HECHA A MANO ✦ CHRISTMAS EDITION ✦ BE UNIQUE. BE PULSEPAS. ✦</p>
     </section>
   </main>
 
@@ -243,7 +273,7 @@ details[open] summary::after { transform:rotate(45deg); }
 
   // Aparición al hacer scroll
   if (quieto || !("IntersectionObserver" in window)) return;
-  const selector = ".navidad .escaparate, main h1, main h2, main .bloque > p, .producto, .categorias a, .valores div, details, .columnas div, .historia p, .franja .boton, footer > div";
+  const selector = ".regalo, .sello, .gancho, .coste, .mensaje .boton, main h1, main h2, main .bloque > p, .producto, .categorias a, .valores div, details, .columnas div, .historia p, .franja .boton, footer > div";
   const limpiar = el => { el.classList.remove("rv", "ver"); el.style.removeProperty("--retraso"); };
   const ojo = new IntersectionObserver(entradas => {
     entradas.filter(e => e.isIntersecting).forEach((e, i) => {
