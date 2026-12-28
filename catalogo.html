@@ -28,7 +28,6 @@ nav a[aria-current="page"] { background:var(--lila); }
 .heroe { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:3rem; padding:6rem 5%; background:var(--rosa); border-radius:0 0 40px 40px; }
 .heroe p { font-size:1.15rem; max-width:34rem; margin-bottom:2rem; }
 .heroe .etiqueta { display:inline-block; font-size:.9rem; font-weight:800; background:var(--crema); padding:.3rem 1rem; border-radius:999px; margin-bottom:1.2rem; }
-.heroe > * { animation:subir .8s ease both; }
 .heroe.bajo { display:block; text-align:center; padding:4rem 5%; }
 .heroe.bajo h1 { margin:0; }
 .collar { justify-self:center; width:min(100%,340px); aspect-ratio:1; border-radius:50%; border:26px dotted var(--lila); display:grid; place-items:center; }
@@ -49,7 +48,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid
 .filtros button { background:transparent; border-color:var(--lila); }
 .filtros button.activo { background:var(--lila); }
 .rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr)); gap:2rem; }
-.producto { display:flex; flex-direction:column; background:#fff; border-radius:var(--radio); padding:.8rem .8rem 1.2rem; box-shadow:0 6px 24px #35323812; transition:transform .3s, box-shadow .3s; animation:subir .5s ease both; }
+.producto { display:flex; flex-direction:column; background:#fff; border-radius:var(--radio); padding:.8rem .8rem 1.2rem; box-shadow:0 6px 24px #35323812; transition:transform .3s, box-shadow .3s; }
 .producto:hover { transform:translateY(-6px); box-shadow:0 14px 30px #35323822; }
 .foto { aspect-ratio:4/5; display:grid; place-items:center; overflow:hidden; background:var(--rosa); border-radius:12px; margin-bottom:1rem; }
 .foto img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
@@ -96,6 +95,58 @@ footer small { width:100%; }
   header { position:static; justify-content:center; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+
+/* ===== MOTION ===== */
+:root { --ease:cubic-bezier(.22,.8,.3,1); }
+nav { position:relative; }
+.indicador { position:absolute; top:0; left:0; border-radius:999px; background:var(--lila); pointer-events:none; }
+.js nav a { position:relative; z-index:1; }
+.js nav a[aria-current="page"], .js nav a:hover { background:transparent; }
+.menu { display:none; }
+.producto, .categorias a, .valores div, .columnas div { transition:transform .45s var(--ease), box-shadow .45s var(--ease); }
+.producto:hover { transform:translateY(-5px) scale(1.012); }
+.categorias a:hover, .valores div:hover, .columnas div:hover { transform:translateY(-4px); box-shadow:0 12px 26px #3532381c; }
+.foto img { transition:transform .7s var(--ease); }
+.producto:hover .foto img { transform:scale(1.04); }
+.boton, .filtros button { transition:transform .25s var(--ease), box-shadow .25s var(--ease), background-color .35s, border-color .35s; }
+.boton:hover { background:#ff947f; transform:translateY(-2px) scale(1.02); }
+.filtros button:not(.activo):hover { background:var(--rosa); }
+.boton:active, .filtros button:active { transform:scale(.96); box-shadow:none; transition-duration:.08s; }
+footer a { transition:color .25s, transform .25s var(--ease); }
+footer a:hover { transform:translateX(4px); }
+summary { list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; font-size:1.3rem; line-height:1.2; transition:transform .3s var(--ease); }
+details[open] summary::after { transform:rotate(45deg); }
+
+@media (prefers-reduced-motion:no-preference) {
+  .js header .logo { animation:aparecer .8s ease backwards; }
+  .js .heroe h1 { animation:subir-m .8s var(--ease) .15s backwards; }
+  .js .heroe .etiqueta { animation:subir-m .7s var(--ease) .05s backwards; }
+  .js .heroe p:not(.etiqueta) { animation:subir-m .7s var(--ease) .35s backwards; }
+  .js .heroe .boton { animation:subir-m .7s var(--ease) .55s backwards; }
+  .js .collar { animation:zoom 1.1s var(--ease) .25s backwards; }
+  .js .rv { opacity:0; }
+  .js .rv.ver { animation:subir-m .7s var(--ease) var(--retraso,0s) both; }
+  .js .producto.rv.ver .foto { animation:zoom .9s var(--ease) var(--retraso,0s) backwards; }
+  details[open] p { animation:subir-m .35s var(--ease); }
+}
+@keyframes aparecer { from { opacity:0; } }
+@keyframes subir-m { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@keyframes zoom { from { opacity:0; transform:scale(.93); } to { opacity:1; transform:none; } }
+
+@media (max-width:760px) {
+  .js header { justify-content:space-between; }
+  .js .menu { display:block; width:44px; height:44px; border:0; background:transparent; cursor:pointer; }
+  .menu span { display:block; width:24px; height:3px; margin:5px auto; border-radius:3px; background:var(--texto); transition:transform .3s var(--ease), opacity .3s; }
+  .menu[aria-expanded="true"] span:nth-child(1) { transform:translateY(8px) rotate(45deg); }
+  .menu[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  .menu[aria-expanded="true"] span:nth-child(3) { transform:translateY(-8px) rotate(-45deg); }
+  .js nav { flex-direction:column; width:100%; max-height:0; opacity:0; overflow:hidden; visibility:hidden; transition:max-height .4s var(--ease), opacity .3s, visibility .4s; }
+  .js nav.abierto { max-height:320px; opacity:1; visibility:visible; }
+  .js nav a { text-align:center; padding:.7rem; }
+}
+@media (prefers-reduced-motion:reduce) { .indicador { transition:none !important; } }
   </style>
 </head>
 <body>
@@ -127,8 +178,8 @@ footer small { width:100%; }
     <div>
       <a href="catalogo.html">Catálogo</a>
       <a href="nosotros.html">Nosotros</a>
-      <a href="index.html#valores">Nuestros valores</a>
-      <a href="index.html#preguntas">Preguntas frecuentes</a>
+      <a href="nosotros.html#valores">Nuestros valores</a>
+      <a href="nosotros.html#preguntas">Preguntas frecuentes</a>
       <a href="contacto.html">Contacto</a>
     </div>
     <div>
@@ -180,5 +231,71 @@ if (catalogo) {
   filtrar(location.hash.slice(1));
 }
   </script>
+<script>
+/* ===== MOTION ===== */
+(() => {
+  const raiz = document.documentElement;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  raiz.classList.add("js");
+
+  // Menú: indicador animado y versión móvil
+  const header = document.querySelector("header");
+  const nav = header.querySelector("nav");
+  const activo = nav.querySelector('[aria-current="page"]');
+  const marca = document.createElement("span");
+  marca.className = "indicador";
+  nav.append(marca);
+  const mover = a => {
+    if (!a) return;
+    Object.assign(marca.style, { width: a.offsetWidth + "px", height: a.offsetHeight + "px",
+      transform: `translate(${a.offsetLeft}px, ${a.offsetTop}px)` });
+  };
+  mover(activo);
+  requestAnimationFrame(() => { if (!quieto) marca.style.transition = "transform .4s cubic-bezier(.22,.8,.3,1), width .4s, height .4s"; });
+  nav.querySelectorAll("a").forEach(a => ["mouseenter", "focus"].forEach(e => a.addEventListener(e, () => mover(a))));
+  nav.addEventListener("mouseleave", () => mover(activo));
+  new ResizeObserver(() => mover(activo)).observe(nav);
+  document.fonts.ready.then(() => mover(activo));
+
+  const boton = document.createElement("button");
+  boton.className = "menu";
+  boton.type = "button";
+  boton.setAttribute("aria-label", "Menú");
+  boton.setAttribute("aria-expanded", "false");
+  boton.innerHTML = "<span></span><span></span><span></span>";
+  header.insertBefore(boton, nav);
+  const abrir = si => { nav.classList.toggle("abierto", si); boton.setAttribute("aria-expanded", si); };
+  boton.addEventListener("click", () => abrir(!nav.classList.contains("abierto")));
+  addEventListener("keydown", e => { if (e.key === "Escape") abrir(false); });
+  nav.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
+
+  // Aparición al hacer scroll
+  if (quieto || !("IntersectionObserver" in window)) return;
+  const selector = "main h1, main h2, main .bloque > p, .producto, .categorias a, .valores div, details, .columnas div, .historia p, .franja .boton, footer > div";
+  const limpiar = el => { el.classList.remove("rv", "ver"); el.style.removeProperty("--retraso"); };
+  const ojo = new IntersectionObserver(entradas => {
+    entradas.filter(e => e.isIntersecting).forEach((e, i) => {
+      const el = e.target;
+      ojo.unobserve(el);
+      el.style.setProperty("--retraso", Math.min(i * 0.09, 0.45) + "s");
+      el.classList.add("ver");
+      el.addEventListener("animationend", function fin(ev) {
+        if (ev.target !== el) return;
+        el.removeEventListener("animationend", fin);
+        limpiar(el);
+      });
+    });
+  }, { threshold: 0.12 });
+  const preparar = zona => zona.querySelectorAll(selector).forEach(el => {
+    if (el.closest(".heroe")) return;
+    el.classList.add("rv");
+    ojo.observe(el);
+  });
+  preparar(document);
+  // Las tarjetas se vuelven a crear al filtrar
+  document.querySelectorAll(".rejilla").forEach(r => new MutationObserver(() => preparar(r)).observe(r, { childList: true }));
+  document.addEventListener("focusin", e => { const el = e.target.closest(".rv"); if (el) { ojo.unobserve(el); limpiar(el); } });
+})();
+</script>
 </body>
 </html>
