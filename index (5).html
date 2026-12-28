@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulsepas | Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700;800&display=swap">
+  <style>
+:root { --crema:#FFF7ED; --lila:#B9A2E8; --coral:#FF806D; --rosa:#F5DCE5; --texto:#353238; --radio:18px; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { font-family:Nunito, system-ui, sans-serif; background:var(--crema); color:var(--texto); line-height:1.65; }
+a { color:inherit; }
+h1,h2,h3,.logo { font-family:Fredoka, Nunito, system-ui, sans-serif; font-weight:600; line-height:1.15; }
+h1 { font-size:clamp(2.4rem,6vw,4.6rem); margin-bottom:1.2rem; }
+h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); margin-bottom:1.8rem; }
+.aviso { background:var(--lila); text-align:center; font-weight:700; font-size:.85rem; padding:.55rem 1rem; }
+header { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; padding:1rem 5%; background:var(--crema); box-shadow:0 1px 0 var(--rosa); }
+.logo { font-size:1.8rem; text-decoration:none; letter-spacing:.02em; }
+.logo::after { content:""; display:inline-block; width:.35em; height:.35em; margin-left:.12em; border-radius:50%; background:var(--coral); }
+nav { display:flex; flex-wrap:wrap; gap:.3rem; }
+nav a { text-decoration:none; font-weight:700; font-size:.95rem; padding:.4rem .8rem; border-radius:999px; transition:background .25s; }
+nav a:hover { background:var(--rosa); }
+nav a[aria-current="page"] { background:var(--lila); }
+
+.heroe { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:3rem; padding:6rem 5%; background:var(--rosa); border-radius:0 0 40px 40px; }
+.heroe p { font-size:1.15rem; max-width:34rem; margin-bottom:2rem; }
+.heroe .etiqueta { display:inline-block; font-size:.9rem; font-weight:800; background:var(--crema); padding:.3rem 1rem; border-radius:999px; margin-bottom:1.2rem; }
+.heroe > * { animation:subir .8s ease both; }
+.heroe.bajo { display:block; text-align:center; padding:4rem 5%; }
+.heroe.bajo h1 { margin:0; }
+.collar { justify-self:center; width:min(100%,340px); aspect-ratio:1; border-radius:50%; border:26px dotted var(--lila); display:grid; place-items:center; }
+.collar::after { content:""; width:74%; aspect-ratio:1; border-radius:50%; border:18px dotted var(--coral); }
+
+.boton, .filtros button { display:inline-block; font:800 .95rem Nunito, system-ui, sans-serif; color:var(--texto); text-decoration:none; padding:.85rem 1.7rem; border:2px solid transparent; border-radius:14px; cursor:pointer; transition:transform .25s, box-shadow .25s, background .25s; }
+.boton { background:var(--coral); }
+.boton:hover, .filtros button:hover { transform:translateY(-3px); box-shadow:0 8px 18px #35323822; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--texto); outline-offset:3px; }
+
+.bloque { padding:5.5rem 5%; }
+.bloque > p { max-width:40rem; margin-bottom:1.8rem; }
+.centrado { text-align:center; }
+.centrado > p { margin-left:auto; margin-right:auto; font-size:1.2rem; }
+.suave { background:var(--rosa); }
+
+.filtros { display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:2.2rem; }
+.filtros button { background:transparent; border-color:var(--lila); }
+.filtros button.activo { background:var(--lila); }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr)); gap:2rem; }
+.producto { display:flex; flex-direction:column; background:#fff; border-radius:var(--radio); padding:.8rem .8rem 1.2rem; box-shadow:0 6px 24px #35323812; transition:transform .3s, box-shadow .3s; animation:subir .5s ease both; }
+.producto:hover { transform:translateY(-6px); box-shadow:0 14px 30px #35323822; }
+.foto { aspect-ratio:4/5; display:grid; place-items:center; overflow:hidden; background:var(--rosa); border-radius:12px; margin-bottom:1rem; }
+.foto img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.producto:hover img { transform:scale(1.05); }
+.producto h3 { font-size:1.15rem; }
+.precio { font-weight:800; font-size:1.15rem; margin:.3rem 0 .9rem; }
+.producto .boton { margin-top:auto; text-align:center; }
+
+.categorias { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.5rem; padding:0 5% 5.5rem; }
+.categorias a { min-height:180px; display:grid; place-items:center; text-decoration:none; font:600 1.4rem Fredoka, system-ui, sans-serif; border-radius:var(--radio); background:var(--lila); transition:transform .3s; }
+.categorias a:nth-child(2) { background:var(--rosa); }
+.categorias a:nth-child(3) { background:var(--coral); }
+.categorias a:hover { transform:translateY(-6px); }
+
+.valores { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1.5rem; }
+.valores div { background:var(--crema); padding:2rem 1.5rem; border-radius:var(--radio); border-top:8px solid var(--lila); }
+.valores div:nth-child(even) { border-color:var(--coral); }
+.valores h3 { font-size:1.15rem; margin-bottom:.4rem; }
+
+.preguntas { max-width:760px; margin:0 auto; }
+details { background:#fff; border-radius:14px; margin-bottom:1rem; padding:1.1rem 1.4rem; }
+summary { font-weight:800; cursor:pointer; }
+details p { margin-top:.8rem; }
+
+.franja { background:var(--lila); text-align:center; padding:5.5rem 5%; }
+.columnas { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2rem; }
+.columnas div { background:#fff; padding:2rem; border-radius:var(--radio); }
+.columnas h2 { font-size:1.4rem; margin-bottom:.8rem; }
+.historia { max-width:760px; margin:0 auto; }
+.historia p { margin-bottom:1.2rem; font-size:1.1rem; }
+
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2rem; padding:3.5rem 5% 2rem; background:var(--texto); color:var(--crema); }
+footer a { display:block; text-decoration:none; }
+footer a:hover { color:var(--lila); }
+footer .lema { color:var(--lila); font-weight:800; }
+footer small { width:100%; }
+
+@keyframes subir { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+@media (max-width:760px) {
+  .heroe { grid-template-columns:1fr; padding:3.5rem 6%; text-align:center; }
+  .heroe p { margin-left:auto; margin-right:auto; }
+  .collar { width:220px; border-width:18px; }
+  .bloque, .franja { padding-top:3.5rem; padding-bottom:3.5rem; }
+  header { position:static; justify-content:center; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <div class="aviso">Pulseras hechas a mano · BE UNIQUE. BE PULSEPAS.</div>
+  <header>
+    <a class="logo" href="index.html">PULSEPAS</a>
+    <nav><a href="index.html" aria-current="page">Inicio</a><a href="catalogo.html">Catálogo</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+  </header>
+
+  <main>
+    <section class="heroe">
+      <div>
+        <p class="etiqueta">Pulseras hechas a mano</p>
+        <h1>Tu estilo.<br>Tu pulsera.<br>Tu PULSEPAS.</h1>
+        <p>Cada pulsera tiene algo especial. En PULSEPAS creamos pulseras hechas a mano, cuidando cada detalle para que puedas llevar contigo un complemento único. Encuentra tu estilo y hazlo tuyo.</p>
+        <a class="boton" href="catalogo.html">Ver la colección</a>
+      </div>
+      <div class="collar" aria-hidden="true"></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Destacadas</h2>
+      <div class="rejilla" id="destacadas"></div>
+    </section>
+
+    <section class="categorias">
+      <a href="catalogo.html#c1">[Categoría 1]</a>
+      <a href="catalogo.html#c2">[Categoría 2]</a>
+      <a href="catalogo.html#c3">[Categoría 3]</a>
+    </section>
+
+    <section class="franja">
+      <h2>BE UNIQUE. BE PULSEPAS.</h2>
+      <a class="boton" href="nosotros.html">Conócenos</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p class="logo">PULSEPAS</p>
+      <p class="lema">BE UNIQUE. BE PULSEPAS.</p>
+    </div>
+    <div>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="nosotros.html#valores">Nuestros valores</a>
+      <a href="nosotros.html#preguntas">Preguntas frecuentes</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <div>
+      <p>[Instagram]</p>
+      <p>[TikTok]</p>
+      <p>[Correo]</p>
+    </div>
+    <small>© 2026 PULSEPAS</small>
+  </footer>
+  <script>
+// RELLENAD AQUÍ vuestras pulseras.
+// categoria: "c1", "c2" o "c3". foto: nombre del archivo subido, p. ej. "pulsera1.jpg"
+const pulseras = [
+  { nombre: "", precio: "", categoria: "c1", foto: "", destacada: true },
+  { nombre: "", precio: "", categoria: "c2", foto: "", destacada: true },
+  { nombre: "", precio: "", categoria: "c3", foto: "", destacada: true },
+  { nombre: "", precio: "", categoria: "c1", foto: "", destacada: true },
+  { nombre: "", precio: "", categoria: "c2", foto: "", destacada: false },
+  { nombre: "", precio: "", categoria: "c3", foto: "", destacada: false },
+  { nombre: "", precio: "", categoria: "c1", foto: "", destacada: false },
+  { nombre: "", precio: "", categoria: "c2", foto: "", destacada: false },
+];
+
+const categorias = { c1: "[Categoría 1]", c2: "[Categoría 2]", c3: "[Categoría 3]" };
+
+function pintar(contenedor, lista) {
+  contenedor.innerHTML = lista.map(p => `
+    <article class="producto">
+      <div class="foto">${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : "[Foto]"}</div>
+      <h3>${p.nombre || "[Nombre de la pulsera]"}</h3>
+      <p class="tipo">${categorias[p.categoria]}</p>
+      <p class="precio">${p.precio || "[Precio]"} €</p>
+      <a class="boton" href="contacto.html">La quiero</a>
+    </article>`).join("");
+}
+
+const destacadas = document.getElementById("destacadas");
+if (destacadas) pintar(destacadas, pulseras.filter(p => p.destacada));
+
+const catalogo = document.getElementById("catalogo");
+if (catalogo) {
+  const botones = document.querySelectorAll(".filtros button");
+  const filtrar = c => {
+    if (!categorias[c]) c = "todas";
+    botones.forEach(b => b.classList.toggle("activo", b.dataset.categoria === c));
+    pintar(catalogo, c === "todas" ? pulseras : pulseras.filter(p => p.categoria === c));
+  };
+  botones.forEach(b => b.addEventListener("click", () => filtrar(b.dataset.categoria)));
+  filtrar(location.hash.slice(1));
+}
+  </script>
+</body>
+</html>
