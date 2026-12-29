@@ -162,9 +162,9 @@ details[open] summary::after { transform:rotate(45deg); }
       <p>Encuentra tu estilo y hazlo tuyo.</p>
       <div class="filtros">
         <button data-categoria="todas">Todas</button>
-        <button data-categoria="c1">[Categoría 1]</button>
-        <button data-categoria="c2">[Categoría 2]</button>
-        <button data-categoria="c3">[Categoría 3]</button>
+        <button data-categoria="c1">Básico</button>
+        <button data-categoria="c2">Complicado</button>
+        <button data-categoria="c3">Refinado</button>
       </div>
       <div class="rejilla" id="catalogo"></div>
     </section>
@@ -203,7 +203,7 @@ const pulseras = [
   { nombre: "", precio: "", categoria: "c2", foto: "", destacada: false },
 ];
 
-const categorias = { c1: "[Categoría 1]", c2: "[Categoría 2]", c3: "[Categoría 3]" };
+const categorias = { c1: "Básico", c2: "Complicado", c3: "Refinado" };
 
 function pintar(contenedor, lista) {
   contenedor.innerHTML = lista.map(p => `

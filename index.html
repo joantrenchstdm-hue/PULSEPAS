@@ -179,6 +179,18 @@ details[open] summary::after { transform:rotate(45deg); }
   .campana { grid-template-columns:1fr; text-align:center; padding:3rem 8%; }
   .cinta { font-size:.8rem; }
 }
+
+/* Transición difuminada hacia el anuncio, que se une con el pie */
+.navidad { margin:0; border-radius:0;
+  background:linear-gradient(var(--crema) 0, #fff7ed00 260px),
+             radial-gradient(circle at 12% 18%, #ffffff55 0 2px, transparent 3px) 0 0/110px 130px,
+             radial-gradient(circle at 70% 60%, #ffffff33 0 3px, transparent 4px) 0 0/170px 150px,
+             linear-gradient(var(--crema) 0, #e3dbd6 40px, #a39ca0 100px, #625d64 150px, var(--texto) 215px); }
+.campana { padding-top:220px; }
+.cinta { background:transparent; color:var(--coral); }
+.navidad + * { margin-top:0; }
+footer { border-top:1px solid #fff7ed26; }
+@media (max-width:760px) { .campana { padding-top:200px; } }
 @media (prefers-reduced-motion:no-preference) {
   .js .heroe .marca { animation:subir-m .7s var(--ease) .05s backwards; }
   .js .heroe .escaparate { animation:zoom 1.1s var(--ease) .25s backwards; }
